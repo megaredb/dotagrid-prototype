@@ -1,0 +1,264 @@
+<script lang="ts">
+	import * as Tabs from '$lib/components/ui/tabs';
+	import * as Card from '$lib/components/ui/card';
+	import { Button } from '$lib/components/ui/button';
+	import { Badge } from '$lib/components/ui/badge';
+	import * as Tooltip from '$lib/components/ui/tooltip';
+	import * as Avatar from '$lib/components/ui/avatar';
+	import { Trophy, Users, GitMerge, Radio, Info, Swords, MessageCircle, Globe, MessageSquare } from '@lucide/svelte';
+
+	// Mock Data
+	const tournament = {
+		name: 'Autumn Dota Cup',
+		status: 'Live',
+		prize: '$10,000 USD',
+		buyIn: '$20 / Team',
+		format: '5v5 Captains Mode',
+		organizer: 'DotaGrid Official',
+		participants: 16
+	};
+
+	const liveMatches = [
+		{ id: 1, teamA: 'The Internationals', teamB: 'Weekend Warriors', score: '2 - 1', oddsA: '1.4x', oddsB: '2.8x', time: '34:12' },
+		{ id: 2, teamA: 'Team Liquid Amateurs', teamB: 'SoloMidOrFeed', score: '0 - 0', oddsA: '1.9x', oddsB: '1.9x', time: '12:05' }
+	];
+
+	// Bracket Data (Single Elimination Mock)
+	const bracket = [
+		{
+			id: 'round_1',
+			round: 'Quarterfinals',
+			matches: [
+				{ id: 'm1', t1: 'Internationals', s1: 2, t2: 'Liquid A.', s2: 1 },
+				{ id: 'm2', t1: 'Team Secret', s1: 0, t2: 'OG Fans', s2: 2 },
+				{ id: 'm3', t1: 'VP Juniors', s1: 2, t2: 'Navi.NA', s2: 0 },
+				{ id: 'm4', t1: 'Tundra Boiz', s1: 1, t2: 'Entity.L', s2: 2 }
+			]
+		},
+		{
+			id: 'round_2',
+			round: 'Semifinals',
+			matches: [
+				{ id: 'm5', t1: 'Internationals', s1: '-', t2: 'OG Fans', s2: '-' },
+				{ id: 'm6', t1: 'VP Juniors', s1: '-', t2: 'Entity.L', s2: '-' }
+			]
+		},
+		{
+			id: 'round_3',
+			round: 'Grand Final',
+			matches: [
+				{ id: 'm7', t1: 'TBD', s1: '-', t2: 'TBD', s2: '-' }
+			]
+		}
+	];
+</script>
+
+<div class="w-full relative overflow-hidden bg-background">
+	<!-- Hero Header -->
+	<div class="w-full h-64 md:h-80 relative flex items-end pb-8">
+		<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600&auto=format&fit=crop')] bg-cover bg-center"></div>
+		<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+		
+		<div class="container mx-auto p-6 max-w-7xl relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+			<div>
+				<div class="flex items-center gap-3 mb-2">
+					<Badge variant="destructive" class="animate-pulse flex items-center space-x-1">
+						<Radio class="w-3 h-3 mr-1" /> LIVE
+					</Badge>
+					<Badge variant="outline" class="bg-card/50 backdrop-blur border-primary/50 text-primary">{tournament.format}</Badge>
+				</div>
+				<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2">{tournament.name}</h1>
+				<p class="text-lg text-muted-foreground font-medium">Organized by <span class="text-primary">{tournament.organizer}</span></p>
+			</div>
+			
+			<div class="flex flex-wrap items-center gap-6 bg-card/60 backdrop-blur-md p-4 rounded-xl border border-border/50 shadow-xl">
+				<div>
+					<p class="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Prize Pool</p>
+					<p class="text-2xl font-bold text-accent">{tournament.prize}</p>
+				</div>
+				<div class="h-10 w-px bg-border/50 hidden md:block"></div>
+				<div>
+					<p class="text-sm text-muted-foreground uppercase tracking-wider font-semibold">Buy-In</p>
+					<p class="text-2xl font-bold text-white">{tournament.buyIn}</p>
+				</div>
+				<Tooltip.Root>
+					<Tooltip.Trigger class="ml-0 md:ml-4 inline-block cursor-not-allowed">
+						<Button size="lg" class="font-bold tracking-wide pointer-events-none shadow-lg opacity-80" disabled>Register Team</Button>
+					</Tooltip.Trigger>
+					<Tooltip.Content class="bg-popover border-destructive z-50 p-3">
+						<p class="font-bold text-destructive mb-1">Registration Blocked (BR04, BR06)</p>
+						<ul class="text-sm text-muted-foreground list-disc pl-4 mb-2 space-y-1">
+							<li>Team roster contains &lt; 5 players.</li>
+							<li>Insufficient Main Balance (Required: $20).</li>
+						</ul>
+						<p class="text-xs text-muted-foreground opacity-70">Update your roster and balance via Dashboard.</p>
+					</Tooltip.Content>
+				</Tooltip.Root>
+			</div>
+		</div>
+	</div>
+
+	<div class="container mx-auto p-6 max-w-7xl py-8 flex flex-col lg:flex-row gap-8">
+		<div class="flex-1 min-w-0">
+		<Tabs.Root value="bracket" class="w-full">
+			<Tabs.List class="grid w-full grid-cols-4 lg:w-[600px] mb-8 bg-card border border-border/50 h-10 rounded-md p-1">
+				<Tabs.Trigger value="info" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-8 rounded shadow-none transition-all">
+					<Info class="w-4 h-4 mr-2 hidden sm:inline" /> Info
+				</Tabs.Trigger>
+				<Tabs.Trigger value="teams" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-8 rounded shadow-none transition-all">
+					<Users class="w-4 h-4 mr-2 hidden sm:inline" /> Teams ({tournament.participants})
+				</Tabs.Trigger>
+				<Tabs.Trigger value="bracket" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-8 rounded shadow-none transition-all">
+					<GitMerge class="w-4 h-4 mr-2 hidden sm:inline" /> Bracket
+				</Tabs.Trigger>
+				<Tabs.Trigger value="live" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-8 rounded shadow-none transition-all">
+					<Radio class="w-4 h-4 mr-2 hidden sm:inline" /> Live Matches
+				</Tabs.Trigger>
+			</Tabs.List>
+
+			<!-- Minimal tabs -->
+			<Tabs.Content value="info" class="space-y-6">
+				<Card.Root class="bg-card border-border/40 shadow-[0_1px_2px_rgba(0,0,0,0.1)]">
+					<Card.Header><Card.Title class="text-2xl">Rules & Regulations</Card.Title></Card.Header>
+					<Card.Content>
+						<div class="prose prose-invert max-w-none text-muted-foreground leading-relaxed space-y-4">
+							<p>Standard Regional League rules apply. Server: US East. Automatic lobby hosting via DotaGrid AI.</p>
+							<h3 class="text-foreground font-bold text-lg mt-6 mb-2">Match Settings</h3>
+							<ul class="list-disc pl-6 space-y-1">
+								<li><strong>Game Mode:</strong> Captains Mode (5v5)</li>
+								<li><strong>Lobby Password:</strong> Automatically generated and sent via platform</li>
+								<li><strong>Spectators:</strong> Allowed (DotaGrid Delay applied)</li>
+							</ul>
+							<h3 class="text-foreground font-bold text-lg mt-6 mb-2">Financial terms</h3>
+							<p>All payouts are managed securely through internal balances integrated with Stripe. The prize pool will be automatically split between the final teams pending smart contract verifications and AI match integrity checks within 24-hours of the Grand Final completion.</p>
+						</div>
+					</Card.Content>
+				</Card.Root>
+			</Tabs.Content>
+
+			<Tabs.Content value="teams" class="space-y-6">
+				<Card.Root class="bg-card border-border/40 shadow-[0_1px_2px_rgba(0,0,0,0.1)]">
+					<Card.Header><Card.Title>Participating Teams</Card.Title></Card.Header>
+					<Card.Content>
+						<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+							{#each [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] as teamNum (teamNum)}
+								<div class="p-3 bg-secondary/20 rounded-lg border border-border/30 flex items-center gap-3">
+									<div class="w-8 h-8 bg-primary/20 rounded flex items-center justify-center text-primary text-xs font-bold">{teamNum}</div>
+									<span class="font-medium text-sm">Team {teamNum}</span>
+								</div>
+							{/each}
+						</div>
+					</Card.Content>
+				</Card.Root>
+			</Tabs.Content>
+
+			<!-- Bracket Tab -->
+			<Tabs.Content value="bracket" class="space-y-6">
+				<div class="overflow-x-auto pb-4">
+				<Card.Root class="bg-card border-border/40 min-w-max shadow-[0_1px_2px_rgba(0,0,0,0.1)] border-t-accent border-t-2">
+					<Card.Header class="pb-2">
+						<Card.Title class="text-xl flex items-center gap-2 mb-4"><Trophy class="w-5 h-5 text-accent"/> Official Bracket</Card.Title>
+					</Card.Header>
+					<Card.Content class="p-8">
+						<div class="flex gap-16 md:gap-24 relative">
+							{#each bracket as round (round.id)}
+								<div class="flex flex-col justify-around gap-8 relative w-[220px] shrink-0">
+									<h4 class="text-center font-bold text-muted-foreground uppercase tracking-widest text-xs mb-8 absolute -top-8 w-full">{round.round}</h4>
+									{#each round.matches as match (match.id)}
+										<div class="relative bg-secondary/30 rounded-lg border border-border/50 shadow-md overflow-hidden flex flex-col items-stretch">
+											<div class="flex justify-between items-center px-4 py-2.5 border-b border-border/50 bg-background/50 {match.s1 > match.s2 ? 'border-l-4 border-l-primary' : 'border-l-4 border-l-transparent'}">
+												<span class="font-bold text-sm {match.s1 > match.s2 ? 'text-foreground' : 'text-muted-foreground'}">{match.t1}</span>
+												<span class="font-mono font-bold {match.s1 > match.s2 ? 'text-primary' : 'text-muted-foreground'}">{match.s1}</span>
+											</div>
+											<div class="flex justify-between items-center px-4 py-2.5 bg-background/50 {match.s2 > match.s1 ? 'border-l-4 border-l-primary' : 'border-l-4 border-l-transparent'}">
+												<span class="font-bold text-sm {match.s2 > match.s1 ? 'text-foreground' : 'text-muted-foreground'}">{match.t2}</span>
+												<span class="font-mono font-bold {match.s2 > match.s1 ? 'text-primary' : 'text-muted-foreground'}">{match.s2}</span>
+											</div>
+										</div>
+									{/each}
+								</div>
+							{/each}
+						</div>
+					</Card.Content>
+				</Card.Root>
+				</div>
+			</Tabs.Content>
+
+			<!-- Live Matches (Betting) Tab -->
+			<Tabs.Content value="live" class="space-y-6">
+				<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+					{#each liveMatches as live (live.id)}
+						<Card.Root class="bg-card border-primary/30 shadow-[0_0_20px_rgba(var(--color-primary),0.05)] relative overflow-hidden group">
+							<div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,var(--tw-gradient-stops))] from-primary/5 via-background to-background pointer-events-none"></div>
+							<div class="absolute top-0 right-0 p-4 z-10">
+								<Badge variant="destructive" class="animate-pulse shadow-[0_0_10px_rgba(255,0,0,0.5)] bg-red-600">Game 1 • {live.time}</Badge>
+							</div>
+							<Card.Header class="relative z-10">
+								<Card.Title class="text-xl flex items-center gap-2"><Swords class="w-5 h-5 text-primary"/> Live Match</Card.Title>
+								<Card.Description>Spectator Predictions open. Balance powered securely.</Card.Description>
+							</Card.Header>
+							<Card.Content class="relative z-10">
+								<div class="flex items-center justify-between my-8 px-2">
+									<div class="text-center w-5/12 min-w-0">
+										<p class="font-extrabold text-sm md:text-lg mb-2 truncate px-1">{live.teamA}</p>
+										<Badge variant="outline" class="text-accent border-accent/50 bg-accent/10 px-3 py-1">{live.oddsA}</Badge>
+									</div>
+									<div class="text-center shrink-0 px-2">
+										<p class="text-2xl md:text-4xl font-black text-primary tracking-widest leading-none drop-shadow-md">{live.score}</p>
+										<p class="text-xs text-muted-foreground uppercase mt-4 font-bold tracking-widest">BO3</p>
+									</div>
+									<div class="text-center w-5/12 min-w-0">
+										<p class="font-extrabold text-sm md:text-lg mb-2 truncate px-1">{live.teamB}</p>
+										<Badge variant="outline" class="text-accent border-accent/50 bg-accent/10 px-3 py-1">{live.oddsB}</Badge>
+									</div>
+								</div>
+								
+								<div class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-border/30">
+									<Button variant="secondary" size="lg" class="w-full justify-between hover:bg-primary/20 hover:text-primary transition-all border border-transparent hover:border-primary/30">
+										<span class="font-semibold text-sm">Bet {live.teamA}</span>
+										<span class="text-accent group-hover:text-accent font-bold">{live.oddsA}</span>
+									</Button>
+									<Button variant="secondary" size="lg" class="w-full justify-between hover:bg-primary/20 hover:text-primary transition-all border border-transparent hover:border-primary/30">
+										<span class="font-semibold text-sm">Bet {live.teamB}</span>
+										<span class="text-accent group-hover:text-accent font-bold">{live.oddsB}</span>
+									</Button>
+								</div>
+							</Card.Content>
+						</Card.Root>
+					{/each}
+				</div>
+			</Tabs.Content>
+		</Tabs.Root>
+		</div>
+
+		<!-- Organizer Sidebar -->
+		<div class="w-full lg:w-80 shrink-0 space-y-6">
+			<Card.Root class="bg-card border-border/40 shadow-[0_1px_2px_rgba(0,0,0,0.1)] relative overflow-hidden">
+				<div class="absolute inset-x-0 h-24 bg-gradient-to-r from-primary/20 via-background to-accent/20"></div>
+				<Card.Header class="relative pt-16 flex flex-col items-center text-center">
+					<Avatar.Root class="w-20 h-20 border-4 border-card bg-background shadow-xl mb-2">
+						<Avatar.Image src="https://api.dicebear.com/7.x/identicon/svg?seed=DotaGrid" alt="Organizer" />
+						<Avatar.Fallback>ORG</Avatar.Fallback>
+					</Avatar.Root>
+					<Card.Title class="text-xl">{tournament.organizer}</Card.Title>
+					<Badge variant="outline" class="mt-2 text-primary border-primary/50 bg-primary/10">Official Organizer</Badge>
+				</Card.Header>
+				<Card.Content class="space-y-4">
+					<p class="text-sm text-muted-foreground text-center">Hosting premium tier tournaments for the competitive community globally.</p>
+					
+					<div class="pt-4 border-t border-border/30 flex justify-center gap-4">
+						<Button variant="ghost" size="icon" class="rounded-full hover:text-[#1DA1F2] hover:bg-[#1DA1F2]/10" title="Website">
+							<Globe class="w-5 h-5" />
+						</Button>
+						<Button variant="ghost" size="icon" class="rounded-full hover:text-[#5865F2] hover:bg-[#5865F2]/10" title="Discord">
+							<MessageSquare class="w-5 h-5" />
+						</Button>
+						<Button variant="ghost" size="icon" class="rounded-full hover:text-foreground hover:bg-secondary/40" title="Threads">
+							<MessageCircle class="w-5 h-5" />
+						</Button>
+					</div>
+				</Card.Content>
+			</Card.Root>
+		</div>
+	</div>
+</div>
