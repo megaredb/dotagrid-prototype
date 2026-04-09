@@ -21,12 +21,12 @@
   }
 
   const activeTournaments: Tournament[] = [
-    { id: 1, name: 'Autumn Dota Cup', teams: 16, status: 'Live (Round 1)', prize: '10000', startDate: '2026-10-15', rules: 'Standard Regional League rules apply. Server: US East. Automatic lobby hosting via DotaGrid AI Bot. All results are pulled directly from Steam API.' }
+    { id: 1, name: 'Autumn Dota Cup', teams: 16, status: 'Наживо (Раунд 1)', prize: '10000', startDate: '2026-10-15', rules: 'Діють стандартні правила Регіональної Ліги. Сервер: США Схід. Автоматичне створення лобі через ШІ DotaGrid. Усі результати отримуються безпосередньо зі Steam API.' }
   ];
 
   const matchesForModeration = [
-      { id: 101, tourney: 'Autumn Dota Cup', round: 'Quarterfinals', teams: 'Liquid A. vs Internationals', issue: 'High Risk / Suspicious GPM', status: 'Pending Review' },
-      { id: 102, tourney: 'Autumn Dota Cup', round: 'Round 1', teams: 'VP Juniors vs Navi.NA', issue: 'Player Abandoned', status: 'Paused' }
+      { id: 101, tourney: 'Autumn Dota Cup', round: 'Чвертьфінали', teams: 'Liquid A. vs Internationals', issue: 'Високий Ризик / Підозрілий GPM', status: 'Очікує Перевірки' },
+      { id: 102, tourney: 'Autumn Dota Cup', round: 'Раунд 1', teams: 'VP Juniors vs Navi.NA', issue: 'Гравець Покинув Матч', status: 'На паузі' }
   ];
 
   // Edit dialog state
@@ -40,41 +40,41 @@
 </script>
 
 <svelte:head>
-  <title>Organizer Dashboard | DotaGrid</title>
+  <title>Панель Організатора | DotaGrid</title>
 </svelte:head>
 
 <div class="container mx-auto p-6 max-w-7xl space-y-8">
   <div class="flex flex-col md:flex-row items-center justify-between">
     <div>
-      <h1 class="text-4xl font-extrabold tracking-tight mb-2">Organizer Dashboard</h1>
-      <p class="text-muted-foreground text-lg">Manage your tournaments, view analytics, and moderate live matches.</p>
+      <h1 class="text-4xl font-extrabold tracking-tight mb-2">Панель Організатора</h1>
+      <p class="text-muted-foreground text-lg">Керуйте турнірами, переглядайте аналітику та модеруйте живі матчі.</p>
     </div>
     <div class="bg-secondary/40 px-4 py-2 rounded-xl border border-primary/30 flex items-center gap-3">
-      <span class="text-sm font-bold text-muted-foreground uppercase">Organizer Loyalty Bonus:</span>
+      <span class="text-sm font-bold text-muted-foreground uppercase">Бонус Лояльності:</span>
       <span class="font-black text-xl text-primary">2.0%</span>
     </div>
   </div>
 
   <Tabs.Root value="overview" class="w-full">
     <Tabs.List class="grid grid-cols-3 w-full md:w-[600px] mb-8 bg-card border border-border/50 h-12 rounded-lg p-1">
-      <Tabs.Trigger value="overview" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-10 rounded font-bold transition-all"><BarChart3 class="w-4 h-4 mr-2"/>Overview</Tabs.Trigger>
-      <Tabs.Trigger value="create" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-10 rounded font-bold transition-all"><Plus class="w-4 h-4 mr-2"/>Create</Tabs.Trigger>
-      <Tabs.Trigger value="moderation" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-10 rounded font-bold transition-all"><Gavel class="w-4 h-4 mr-2"/>Moderation</Tabs.Trigger>
+      <Tabs.Trigger value="overview" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-10 rounded font-bold transition-all"><BarChart3 class="w-4 h-4 mr-2"/>Огляд</Tabs.Trigger>
+      <Tabs.Trigger value="create" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-10 rounded font-bold transition-all"><Plus class="w-4 h-4 mr-2"/>Створити</Tabs.Trigger>
+      <Tabs.Trigger value="moderation" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-10 rounded font-bold transition-all"><Gavel class="w-4 h-4 mr-2"/>Модерація</Tabs.Trigger>
     </Tabs.List>
 
     <!-- Overview Tab -->
     <Tabs.Content value="overview" class="space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card.Root class="bg-card border-border/40 shadow-sm border-t-accent border-t-2">
-            <Card.Header class="pb-2"><Card.Title class="text-sm font-medium text-muted-foreground uppercase">Total Tournaments</Card.Title></Card.Header>
+            <Card.Header class="pb-2"><Card.Title class="text-sm font-medium text-muted-foreground uppercase">Всього Турнірів</Card.Title></Card.Header>
             <Card.Content><div class="text-4xl font-black text-foreground">12</div></Card.Content>
         </Card.Root>
         <Card.Root class="bg-card border-border/40 shadow-sm border-t-accent border-t-2">
-            <Card.Header class="pb-2"><Card.Title class="text-sm font-medium text-muted-foreground uppercase">Total Prize Pool</Card.Title></Card.Header>
+            <Card.Header class="pb-2"><Card.Title class="text-sm font-medium text-muted-foreground uppercase">Загальний Призовий Фонд</Card.Title></Card.Header>
             <Card.Content><div class="text-4xl font-black text-foreground">$14,500</div></Card.Content>
         </Card.Root>
         <Card.Root class="bg-card border-border/40 shadow-sm border-t-primary border-t-2">
-            <Card.Header class="pb-2"><Card.Title class="text-sm font-medium text-muted-foreground uppercase">Revenue Share (Loyalty)</Card.Title></Card.Header>
+            <Card.Header class="pb-2"><Card.Title class="text-sm font-medium text-muted-foreground uppercase">Частка Доходу (Лояльність)</Card.Title></Card.Header>
             <Card.Content><div class="text-4xl font-black text-primary">$450</div></Card.Content>
         </Card.Root>
       </div>
@@ -82,8 +82,8 @@
       <Card.Root class="bg-card border-border/40 shadow-sm">
         <Card.Header>
           <div class="flex items-center justify-between">
-            <Card.Title>Active Tournaments</Card.Title>
-            <Badge variant="outline" class="text-green-400 border-green-500/50 bg-green-500/10">{activeTournaments.length} Live</Badge>
+            <Card.Title>Активні Турніри</Card.Title>
+            <Badge variant="outline" class="text-green-400 border-green-500/50 bg-green-500/10">{activeTournaments.length} Наживо</Badge>
           </div>
         </Card.Header>
         <Card.Content class="space-y-3">
@@ -93,14 +93,14 @@
                 <div class="p-3 bg-red-500/20 rounded-lg"><Trophy class="w-6 h-6 text-red-500" /></div>
                 <div>
                   <p class="font-bold text-lg">{t.name}</p>
-                  <p class="text-sm text-muted-foreground flex gap-3"><span>{t.teams} Teams</span> <span>{t.status}</span></p>
+                  <p class="text-sm text-muted-foreground flex gap-3"><span>{t.teams} Команд</span> <span>{t.status}</span></p>
                 </div>
               </div>
               <div class="flex gap-2">
                 <Button variant="outline" size="sm" onclick={() => openEditDialog(t)}>
-                  <Pencil class="w-3.5 h-3.5 mr-1.5" /> Edit
+                  <Pencil class="w-3.5 h-3.5 mr-1.5" /> Редагувати
                 </Button>
-                <Button variant="ghost" size="sm">View</Button>
+                <Button variant="ghost" size="sm">Переглянути</Button>
               </div>
             </div>
           {/each}
@@ -112,26 +112,26 @@
     <Tabs.Content value="create" class="space-y-6">
       <Card.Root class="bg-card border-border/40 shadow-[0_1px_2px_rgba(0,0,0,0.1)]">
           <Card.Header>
-              <Card.Title class="text-2xl">Create New Tournament</Card.Title>
-              <Card.Description>Launch a new event into the DotaGrid ecosystem. Requires $50 minimum deposit to secure prize pool (BR04).</Card.Description>
+              <Card.Title class="text-2xl">Створити Новий Турнір</Card.Title>
+              <Card.Description>Запустіть нову подію в екосистемі DotaGrid. Потрібен мінімальний депозит $50 для забезпечення призового фонду (BR04).</Card.Description>
           </Card.Header>
           <Card.Content>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
                 <div class="space-y-4">
                     <div class="space-y-2">
-                        <Label for="t_name">Tournament Name</Label>
-                        <Input id="t_name" placeholder="e.g. Winter Clash 2026" class="bg-background/50 border-border/50" />
+                        <Label for="t_name">Назва Турніру</Label>
+                        <Input id="t_name" placeholder="напр. Winter Clash 2026" class="bg-background/50 border-border/50" />
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div class="space-y-2">
-                            <Label>Format</Label>
+                            <Label>Формат</Label>
                             <select class="w-full h-10 px-3 py-2 bg-background/50 border border-border/50 rounded-md text-sm cursor-pointer outline-none focus:ring-2 focus:ring-primary">
                                 <option value="5v5">5v5 Captains Mode</option>
                                 <option value="1v1">1v1 Solo Mid</option>
                             </select>
                         </div>
                         <div class="space-y-2">
-                            <Label>Bracket Type</Label>
+                            <Label>Тип Сітки</Label>
                             <select class="w-full h-10 px-3 py-2 bg-background/50 border border-border/50 rounded-md text-sm cursor-pointer outline-none focus:ring-2 focus:ring-primary">
                                 <option value="single">Single Elimination</option>
                                 <option value="double">Double Elimination</option>
@@ -141,29 +141,29 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div class="space-y-2">
-                            <Label for="entry">Entry Fee (USD)</Label>
+                            <Label for="entry">Вступний Внесок (USD)</Label>
                             <Input id="entry" type="number" placeholder="$20" class="bg-background/50 border-border/50" />
                         </div>
                         <div class="space-y-2">
-                            <Label>Server Region</Label>
+                            <Label>Регіон Сервера</Label>
                             <select class="w-full h-10 px-3 py-2 bg-background/50 border border-border/50 rounded-md text-sm cursor-pointer outline-none focus:ring-2 focus:ring-primary">
-                                <option value="eu">Europe West</option>
-                                <option value="use">US East</option>
-                                <option value="sea">SEA</option>
+                                <option value="eu">Європа Захід</option>
+                                <option value="use">США Схід</option>
+                                <option value="sea">ПСА</option>
                             </select>
                         </div>
                     </div>
                 </div>
                 <div class="space-y-4">
                     <div class="space-y-2">
-                        <Label for="rules">Rules & Regulations</Label>
-                        <Textarea id="rules" placeholder="Enter specific rules, bans, or scheduling info..." class="bg-background/50 border-border/50 h-32" />
+                        <Label for="rules">Правила та регламент</Label>
+                        <Textarea id="rules" placeholder="Введіть конкретні правила, заборони або інформацію про розклад..." class="bg-background/50 border-border/50 h-32" />
                     </div>
                     <div class="p-4 bg-primary/10 border border-primary/30 rounded-lg">
-                        <h4 class="font-bold text-primary flex items-center gap-2 mb-2"><AlertCircle class="w-4 h-4"/>Automated Check</h4>
-                        <p class="text-sm text-muted-foreground">Teams will be checked for Smurfs via AI verification. The prize pool will automatically process cut percentages based on your loyalty tier.</p>
+                        <h4 class="font-bold text-primary flex items-center gap-2 mb-2"><AlertCircle class="w-4 h-4"/>Автоматична Перевірка</h4>
+                        <p class="text-sm text-muted-foreground">Команди перевірятимуться на наявність смурфів за допомогою ШІ. Призовий фонд автоматично розрахується з урахуванням відсотка вашого рівня лояльності.</p>
                     </div>
-                    <Button size="lg" class="w-full bg-primary font-bold shadow-lg shadow-primary/20">Pay Deposit & Publish</Button>
+                    <Button size="lg" class="w-full bg-primary font-bold shadow-lg shadow-primary/20">Оплатити Депозит та Опублікувати</Button>
                 </div>
             </div>
           </Card.Content>
@@ -174,18 +174,18 @@
     <Tabs.Content value="moderation" class="space-y-6">
       <Card.Root class="bg-card border-border/40 shadow-[0_1px_2px_rgba(0,0,0,0.1)] border-t-destructive border-t-2">
           <Card.Header>
-              <Card.Title class="text-xl flex items-center gap-2 text-destructive"><AlertCircle class="w-5 h-5"/> Action Required</Card.Title>
-              <Card.Description>Matches flagged by AI fraud-detection or paused excessively.</Card.Description>
+              <Card.Title class="text-xl flex items-center gap-2 text-destructive"><AlertCircle class="w-5 h-5"/> Потрібна Дія</Card.Title>
+              <Card.Description>Матчі, позначені ШІ-визначенням шахрайства, або з надмірними паузами.</Card.Description>
           </Card.Header>
           <Card.Content>
             <Table.Root>
                 <Table.Header>
                     <Table.Row class="border-border/30">
-                        <Table.Head>Tournament</Table.Head>
-                        <Table.Head>Match</Table.Head>
-                        <Table.Head>Issue Flag</Table.Head>
-                        <Table.Head>Status</Table.Head>
-                        <Table.Head class="text-right">Action</Table.Head>
+                        <Table.Head>Турнір</Table.Head>
+                        <Table.Head>Матч</Table.Head>
+                        <Table.Head>Проблема</Table.Head>
+                        <Table.Head>Статус</Table.Head>
+                        <Table.Head class="text-right">Дія</Table.Head>
                     </Table.Row>
                 </Table.Header>
                 <Table.Body>
@@ -198,12 +198,12 @@
                             <Table.Cell class="text-right">
                                 <Dialog.Root>
                                     <Dialog.Trigger class="inline-flex items-center justify-center rounded-md text-xs font-semibold h-8 px-3 bg-background border border-destructive text-destructive hover:bg-destructive hover:text-white transition-colors">
-                                        Resolve Dispute
+                                        Вирішити Спір
                                     </Dialog.Trigger>
                                     <Dialog.Content class="sm:max-w-[425px] bg-popover border-destructive/50 z-50">
                                         <Dialog.Header>
-                                            <Dialog.Title>Resolve Dispute</Dialog.Title>
-                                            <Dialog.Description>Review logs and set a manual outcome for this match.</Dialog.Description>
+                                            <Dialog.Title>Вирішити Спір</Dialog.Title>
+                                            <Dialog.Description>Перегляньте логи та призначте результат матчу вручну.</Dialog.Description>
                                         </Dialog.Header>
                                         <div class="grid gap-4 py-4">
                                             <div class="p-3 bg-secondary/50 rounded-lg text-xs font-mono text-muted-foreground border border-border/50 h-24 overflow-y-auto">
@@ -213,14 +213,14 @@
                                                 [00:15:35] Awaiting Mod approval.
                                             </div>
                                             <select class="w-full h-10 px-3 py-2 bg-background/50 border border-border/50 rounded-md text-sm cursor-pointer outline-none focus:ring-2 focus:ring-destructive">
-                                                <option value="resume">Dismiss Flag (Resume Match)</option>
-                                                <option value="t1_win">Force Win: Liquid A.</option>
-                                                <option value="t2_win">Force Win: Internationals</option>
-                                                <option value="cancel">Cancel Match & Refund</option>
+                                                <option value="resume">Скасувати Позначку (Відновити Матч)</option>
+                                                <option value="t1_win">Примусова Перемога: Liquid A.</option>
+                                                <option value="t2_win">Примусова Перемога: Internationals</option>
+                                                <option value="cancel">Скасувати Матч та Повернути Кошти</option>
                                             </select>
                                         </div>
                                         <Dialog.Footer>
-                                            <Button type="submit" variant="destructive" class="w-full font-bold">Apply Manual Override</Button>
+                                            <Button type="submit" variant="destructive" class="w-full font-bold">Застосувати Ручне Рішення</Button>
                                         </Dialog.Footer>
                                     </Dialog.Content>
                                 </Dialog.Root>
@@ -240,10 +240,10 @@
   <Dialog.Content class="sm:max-w-[560px] bg-popover border-border/50 z-50">
     <Dialog.Header>
       <Dialog.Title class="text-xl font-extrabold flex items-center gap-2">
-        <Pencil class="w-5 h-5 text-primary" /> Edit Tournament
+        <Pencil class="w-5 h-5 text-primary" /> Редагувати Турнір
       </Dialog.Title>
       <Dialog.Description>
-        Update the rules, prize pool, or schedule for <strong>{editingTournament?.name}</strong>.
+        Оновіть правила, призовий фонд або розклад для <strong>{editingTournament?.name}</strong>.
       </Dialog.Description>
     </Dialog.Header>
 
@@ -252,7 +252,7 @@
         <!-- Name -->
         <div class="space-y-2">
           <Label for="edit_name" class="flex items-center gap-2 text-sm font-semibold">
-            <FileText class="w-4 h-4 text-muted-foreground" /> Tournament Name
+            <FileText class="w-4 h-4 text-muted-foreground" /> Назва Турніру
           </Label>
           <Input id="edit_name" bind:value={editingTournament.name} class="bg-background/60 border-border/50" />
         </div>
@@ -260,7 +260,7 @@
         <!-- Prize Pool -->
         <div class="space-y-2">
           <Label for="edit_prize" class="flex items-center gap-2 text-sm font-semibold">
-            <DollarSign class="w-4 h-4 text-muted-foreground" /> Prize Pool (USD)
+            <DollarSign class="w-4 h-4 text-muted-foreground" /> Призовий Фонд (USD)
           </Label>
           <div class="relative">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-bold">$</span>
@@ -271,7 +271,7 @@
         <!-- Schedule -->
         <div class="space-y-2">
           <Label for="edit_date" class="flex items-center gap-2 text-sm font-semibold">
-            <Calendar class="w-4 h-4 text-muted-foreground" /> Start Date
+            <Calendar class="w-4 h-4 text-muted-foreground" /> Дата Початку
           </Label>
           <Input id="edit_date" type="date" bind:value={editingTournament.startDate} class="bg-background/60 border-border/50" />
         </div>
@@ -279,21 +279,21 @@
         <!-- Rules -->
         <div class="space-y-2">
           <Label for="edit_rules" class="flex items-center gap-2 text-sm font-semibold">
-            <FileText class="w-4 h-4 text-muted-foreground" /> Rules & Regulations
+            <FileText class="w-4 h-4 text-muted-foreground" /> Правила та регламент
           </Label>
           <Textarea id="edit_rules" bind:value={editingTournament.rules} class="bg-background/60 border-border/50 h-28 resize-none" />
         </div>
 
         <div class="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg">
-          <p class="text-xs text-amber-400 font-semibold">⚠ Changes go live immediately. Registered participants will be notified of schedule updates.</p>
+          <p class="text-xs text-amber-400 font-semibold">⚠ Зміни набувають чинності негайно. Зареєстровані учасники отримають повідомлення про оновлення розкладу.</p>
         </div>
       </div>
     {/if}
 
     <Dialog.Footer class="flex gap-3">
-      <Button variant="outline" class="flex-1" onclick={() => editDialogOpen = false}>Cancel</Button>
+      <Button variant="outline" class="flex-1" onclick={() => editDialogOpen = false}>Скасувати</Button>
       <Button class="flex-1 bg-primary font-bold shadow-lg shadow-primary/20" onclick={() => editDialogOpen = false}>
-        Save Changes
+        Зберегти Зміни
       </Button>
     </Dialog.Footer>
   </Dialog.Content>

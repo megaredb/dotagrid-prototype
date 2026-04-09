@@ -29,27 +29,27 @@
 	}
 
 	const players: Player[] = [
-		{ rank: 1, name: 'Miracle-', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=miracle', mmr: 11240, winrate: '68.4%', matches: 3421, region: 'EU West', trend: 'up' },
-		{ rank: 2, name: 'YapzOr', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=yapzor', mmr: 10980, winrate: '67.1%', matches: 2987, region: 'EU West', trend: 'up' },
-		{ rank: 3, name: 'Arteezy', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=rtc', mmr: 10750, winrate: '65.9%', matches: 4102, region: 'NA', trend: 'same' },
-		{ rank: 4, name: 'Abed', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=abd', mmr: 10520, winrate: '64.7%', matches: 2654, region: 'SEA', trend: 'up' },
-		{ rank: 5, name: 'SumaiL', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sumail', mmr: 10320, winrate: '63.2%', matches: 3850, region: 'NA', trend: 'down' },
-		{ rank: 6, name: 'MidOne', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=midone', mmr: 10100, winrate: '62.8%', matches: 2210, region: 'SEA', trend: 'up' },
-		{ rank: 7, name: 'w33haa', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=w33', mmr: 9850, winrate: '61.5%', matches: 1980, region: 'EU East', trend: 'same' },
-		{ rank: 8, name: 'Nightfall', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=nfl', mmr: 9720, winrate: '60.4%', matches: 1745, region: 'EU West', trend: 'down' },
-		{ rank: 9, name: 'Cr1t-', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=crt', mmr: 9500, winrate: '59.9%', matches: 2890, region: 'EU West', trend: 'up' },
-		{ rank: 10, name: 'MegaRed', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=megared', mmr: 4250, winrate: '54.2%', matches: 1420, region: 'EU East', trend: 'up' },
+		{ rank: 1, name: 'Miracle-', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=miracle', mmr: 11240, winrate: '68.4%', matches: 3421, region: 'Зах. Європа', trend: 'up' },
+		{ rank: 2, name: 'YapzOr', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=yapzor', mmr: 10980, winrate: '67.1%', matches: 2987, region: 'Зах. Європа', trend: 'up' },
+		{ rank: 3, name: 'Arteezy', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=rtc', mmr: 10750, winrate: '65.9%', matches: 4102, region: 'Пн. Америка', trend: 'same' },
+		{ rank: 4, name: 'Abed', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=abd', mmr: 10520, winrate: '64.7%', matches: 2654, region: 'ПСА', trend: 'up' },
+		{ rank: 5, name: 'SumaiL', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=sumail', mmr: 10320, winrate: '63.2%', matches: 3850, region: 'Пн. Америка', trend: 'down' },
+		{ rank: 6, name: 'MidOne', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=midone', mmr: 10100, winrate: '62.8%', matches: 2210, region: 'ПСА', trend: 'up' },
+		{ rank: 7, name: 'w33haa', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=w33', mmr: 9850, winrate: '61.5%', matches: 1980, region: 'Сх. Європа', trend: 'same' },
+		{ rank: 8, name: 'Nightfall', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=nfl', mmr: 9720, winrate: '60.4%', matches: 1745, region: 'Зах. Європа', trend: 'down' },
+		{ rank: 9, name: 'Cr1t-', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=crt', mmr: 9500, winrate: '59.9%', matches: 2890, region: 'Зах. Європа', trend: 'up' },
+		{ rank: 10, name: 'MegaRed', avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=megared', mmr: 4250, winrate: '54.2%', matches: 1420, region: 'Сх. Європа', trend: 'up' },
 	];
 
 	const teams: Team[] = [
-		{ rank: 1, name: 'Team Liquid', tag: 'TL', avgMmr: 9800, winrate: '72.3%', tournaments: 24, region: 'EU', prize: '$48,500' },
-		{ rank: 2, name: 'OG Esports', tag: 'OG', avgMmr: 9540, winrate: '70.1%', tournaments: 21, region: 'EU', prize: '$41,200' },
-		{ rank: 3, name: 'Team Secret', tag: 'SEC', avgMmr: 9310, winrate: '68.8%', tournaments: 19, region: 'EU', prize: '$35,000' },
-		{ rank: 4, name: 'Virtus.pro', tag: 'VP', avgMmr: 9100, winrate: '66.4%', tournaments: 17, region: 'EU East', prize: '$28,750' },
-		{ rank: 5, name: 'Tundra Esports', tag: 'TUN', avgMmr: 8950, winrate: '65.0%', tournaments: 15, region: 'EU', prize: '$22,000' },
-		{ rank: 6, name: 'Entity Gaming', tag: 'ENT', avgMmr: 8720, winrate: '62.7%', tournaments: 13, region: 'EU East', prize: '$18,500' },
-		{ rank: 7, name: 'The Internationals', tag: 'INT', avgMmr: 5200, winrate: '58.3%', tournaments: 8, region: 'EU East', prize: '$3,200' },
-		{ rank: 8, name: 'Weekend Warriors', tag: 'WW', avgMmr: 4800, winrate: '51.2%', tournaments: 5, region: 'EU East', prize: '$800' },
+		{ rank: 1, name: 'Team Liquid', tag: 'TL', avgMmr: 9800, winrate: '72.3%', tournaments: 24, region: 'Європа', prize: '$48,500' },
+		{ rank: 2, name: 'OG Esports', tag: 'OG', avgMmr: 9540, winrate: '70.1%', tournaments: 21, region: 'Європа', prize: '$41,200' },
+		{ rank: 3, name: 'Team Secret', tag: 'SEC', avgMmr: 9310, winrate: '68.8%', tournaments: 19, region: 'Європа', prize: '$35,000' },
+		{ rank: 4, name: 'Virtus.pro', tag: 'VP', avgMmr: 9100, winrate: '66.4%', tournaments: 17, region: 'Сх. Європа', prize: '$28,750' },
+		{ rank: 5, name: 'Tundra Esports', tag: 'TUN', avgMmr: 8950, winrate: '65.0%', tournaments: 15, region: 'Європа', prize: '$22,000' },
+		{ rank: 6, name: 'Entity Gaming', tag: 'ENT', avgMmr: 8720, winrate: '62.7%', tournaments: 13, region: 'Сх. Європа', prize: '$18,500' },
+		{ rank: 7, name: 'The Internationals', tag: 'INT', avgMmr: 5200, winrate: '58.3%', tournaments: 8, region: 'Сх. Європа', prize: '$3,200' },
+		{ rank: 8, name: 'Weekend Warriors', tag: 'WW', avgMmr: 4800, winrate: '51.2%', tournaments: 5, region: 'Сх. Європа', prize: '$800' },
 	];
 
 	function getRankIcon(rank: number) {
@@ -73,8 +73,8 @@
 </script>
 
 <svelte:head>
-	<title>Global Leaderboard | DotaGrid</title>
-	<meta name="description" content="DotaGrid Global Leaderboard — Top ranked Dota 2 players and teams by MMR and winrate on the platform." />
+	<title>Глобальний Рейтинг | DotaGrid</title>
+	<meta name="description" content="Глобальний Рейтинг DotaGrid — Найкращі гравці та команди Dota 2 за MMR та вінрейтом на платформі." />
 </svelte:head>
 
 <div class="w-full relative">
@@ -86,15 +86,15 @@
 			<div class="flex items-center justify-center gap-3 mb-4">
 				<Trophy class="w-8 h-8 text-accent" />
 				<Badge variant="outline" class="border-accent/50 text-accent bg-accent/10 px-4 py-1 text-sm font-bold uppercase tracking-wider">
-					Global Rankings
+					Глобальний Рейтинг
 				</Badge>
 				<Trophy class="w-8 h-8 text-accent" />
 			</div>
 			<h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
-				Global <span class="text-primary">Leaderboard</span>
+				Глобальний <span class="text-primary">Рейтинг</span>
 			</h1>
 			<p class="text-lg text-muted-foreground max-w-2xl mx-auto">
-				The official DotaGrid platform rankings. Top players and teams ranked by MMR and winrate across all competitive tournaments.
+				Офіційний рейтинг платформи DotaGrid. Найкращі гравці та команди, відсортовані за MMR та вінрейтом у всіх змагальних турнірах.
 			</p>
 		</div>
 	</div>
@@ -148,19 +148,19 @@
 			<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
 				<Tabs.List class="grid grid-cols-2 w-full sm:w-64 bg-card border border-border/50 h-10 rounded-md p-1">
 					<Tabs.Trigger value="players" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-8 rounded shadow-none transition-all">
-						<Users class="w-4 h-4 mr-2" /> Players
+						<Users class="w-4 h-4 mr-2" /> Гравці
 					</Tabs.Trigger>
 					<Tabs.Trigger value="teams" class="data-[state=active]:bg-primary/20 data-[state=active]:text-primary h-8 rounded shadow-none transition-all">
-						<Trophy class="w-4 h-4 mr-2" /> Teams
+						<Trophy class="w-4 h-4 mr-2" /> Команди
 					</Tabs.Trigger>
 				</Tabs.List>
 				<div class="flex items-center gap-3 w-full sm:w-auto">
 					<div class="relative flex-1 sm:w-64">
 						<Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-						<input type="text" placeholder="Search player..." class="w-full h-10 pl-9 pr-4 rounded-md bg-card border border-border/50 text-sm outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground" />
+						<input type="text" placeholder="Пошук гравця..." class="w-full h-10 pl-9 pr-4 rounded-md bg-card border border-border/50 text-sm outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground" />
 					</div>
 					<Button variant="outline" size="sm" class="gap-2 shrink-0">
-						<Globe class="w-4 h-4" /> All Regions
+						<Globe class="w-4 h-4" /> Усі Регіони
 					</Button>
 				</div>
 			</div>
@@ -173,12 +173,12 @@
 							<Table.Header>
 								<Table.Row class="hover:bg-transparent border-border/30">
 									<Table.Head class="w-16 text-center">#</Table.Head>
-									<Table.Head>Player</Table.Head>
+									<Table.Head>Гравець</Table.Head>
 									<Table.Head class="text-right">MMR</Table.Head>
-									<Table.Head class="text-right hidden sm:table-cell">Winrate</Table.Head>
-									<Table.Head class="text-right hidden md:table-cell">Matches</Table.Head>
-									<Table.Head class="text-right hidden lg:table-cell">Region</Table.Head>
-									<Table.Head class="text-right hidden sm:table-cell">Trend</Table.Head>
+									<Table.Head class="text-right hidden sm:table-cell">Вінрейт</Table.Head>
+									<Table.Head class="text-right hidden md:table-cell">Матчі</Table.Head>
+									<Table.Head class="text-right hidden lg:table-cell">Регіон</Table.Head>
+									<Table.Head class="text-right hidden sm:table-cell">Тенденція</Table.Head>
 								</Table.Row>
 							</Table.Header>
 							<Table.Body>
@@ -196,7 +196,7 @@
 												<img src={player.avatar} alt={player.name} class="w-9 h-9 rounded-full bg-secondary border border-border/50" />
 												<span class="font-bold">{player.name}</span>
 												{#if player.name === 'MegaRed'}
-													<Badge class="bg-primary/20 text-primary text-[10px] py-0 px-1.5 border-none pointer-events-none">You</Badge>
+													<Badge class="bg-primary/20 text-primary text-[10px] py-0 px-1.5 border-none pointer-events-none">Ви</Badge>
 												{/if}
 											</div>
 										</Table.Cell>
@@ -223,12 +223,12 @@
 							<Table.Header>
 								<Table.Row class="hover:bg-transparent border-border/30">
 									<Table.Head class="w-16 text-center">#</Table.Head>
-									<Table.Head>Team</Table.Head>
-									<Table.Head class="text-right hidden sm:table-cell">Avg MMR</Table.Head>
-									<Table.Head class="text-right">Winrate</Table.Head>
-									<Table.Head class="text-right hidden md:table-cell">Tournaments</Table.Head>
-									<Table.Head class="text-right hidden lg:table-cell">Region</Table.Head>
-									<Table.Head class="text-right hidden md:table-cell">Prize Earned</Table.Head>
+									<Table.Head>Команда</Table.Head>
+									<Table.Head class="text-right hidden sm:table-cell">Сер. MMR</Table.Head>
+									<Table.Head class="text-right">Вінрейт</Table.Head>
+									<Table.Head class="text-right hidden md:table-cell">Турніри</Table.Head>
+									<Table.Head class="text-right hidden lg:table-cell">Регіон</Table.Head>
+									<Table.Head class="text-right hidden md:table-cell">Виграно Призових</Table.Head>
 								</Table.Row>
 							</Table.Header>
 							<Table.Body>
@@ -265,7 +265,7 @@
 
 		<p class="text-center text-xs text-muted-foreground mt-8 flex items-center justify-center gap-2">
 			<TrendingUp class="w-3 h-3" />
-			Rankings updated every 24 hours based on validated tournament results.
+			Рейтинг оновлюється кожні 24 години на основі підтверджених результатів турнірів.
 		</p>
 	</div>
 </div>

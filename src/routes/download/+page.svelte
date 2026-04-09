@@ -6,8 +6,8 @@
 </script>
 
 <svelte:head>
-	<title>Download Android App | DotaGrid</title>
-	<meta name="description" content="Download the DotaGrid Android app — get push notifications for ready-checks, match alerts, and live scores directly on your phone." />
+	<title>Завантажити Додаток Android | DotaGrid</title>
+	<meta name="description" content="Завантажте Android-додаток DotaGrid — отримуйте push-сповіщення про готовність, сповіщення про матчі та живі результати прямо на телефон." />
 </svelte:head>
 
 <div class="w-full">
@@ -25,33 +25,33 @@
 							Android · APK v2.4.1
 						</Badge>
 						<Badge variant="outline" class="border-green-500/50 text-green-400 bg-green-500/10 px-3 py-1 text-xs font-semibold">
-							Free Download
+							Безкоштовне Завантаження
 						</Badge>
 					</div>
 
 					<h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
 						DotaGrid <br/>
-						<span class="text-primary">Mobile App</span>
+						<span class="text-primary">Мобільний Додаток</span>
 					</h1>
 					<p class="text-lg text-muted-foreground leading-relaxed mb-8 max-w-lg">
-						Stay in the game wherever you are. Real-time match notifications, instant ready-checks, and live scores — all in your pocket.
+						Залишайтесь у грі, де б ви не були. Сповіщення про матчі в реальному часі, миттєві перевірки готовності та живі результати — все у вашій кишені.
 					</p>
 
 					<div class="flex flex-col sm:flex-row gap-4 mb-10">
 						<Button size="lg" class="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base px-8 shadow-lg shadow-primary/25 flex-1 sm:flex-none">
 							<Download class="w-5 h-5 mr-2" />
-							Download APK
+							Завантажити APK
 						</Button>
 						<Button size="lg" variant="outline" class="font-semibold text-base flex-1 sm:flex-none">
 							<Shield class="w-5 h-5 mr-2" />
-							Verify Checksum
+							Перевірити Хеш
 						</Button>
 					</div>
 
 					<div class="flex items-center gap-6 text-sm text-muted-foreground">
 						<span class="flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-green-400" /> Android 8.0+</span>
-						<span class="flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-green-400" /> 24 MB</span>
-						<span class="flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-green-400" /> No ads</span>
+						<span class="flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-green-400" /> 24 МБ</span>
+						<span class="flex items-center gap-1.5"><CheckCircle2 class="w-4 h-4 text-green-400" /> Без реклами</span>
 					</div>
 				</div>
 
@@ -80,14 +80,12 @@
 								<div class="p-2 bg-white rounded-xl shadow-inner w-40 h-40 flex items-center justify-center">
 									<!-- SVG QR Code Mock -->
 									<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-										<!-- QR border squares -->
 										<rect x="5" y="5" width="30" height="30" rx="3" stroke="#000" stroke-width="4" fill="none"/>
 										<rect x="10" y="10" width="20" height="20" rx="1" fill="#000"/>
 										<rect x="65" y="5" width="30" height="30" rx="3" stroke="#000" stroke-width="4" fill="none"/>
 										<rect x="70" y="10" width="20" height="20" rx="1" fill="#000"/>
 										<rect x="5" y="65" width="30" height="30" rx="3" stroke="#000" stroke-width="4" fill="none"/>
 										<rect x="10" y="70" width="20" height="20" rx="1" fill="#000"/>
-										<!-- QR data dots pattern -->
 										<rect x="40" y="5" width="5" height="5" fill="#000"/>
 										<rect x="50" y="5" width="5" height="5" fill="#000"/>
 										<rect x="40" y="15" width="5" height="5" fill="#000"/>
@@ -133,8 +131,8 @@
 								</div>
 
 								<div class="text-center">
-									<p class="font-bold text-sm">Scan to download</p>
-									<p class="text-xs text-muted-foreground mt-0.5">or tap the button above</p>
+									<p class="font-bold text-sm">Відскануйте для завантаження</p>
+									<p class="text-xs text-muted-foreground mt-0.5">або натисніть кнопку вище</p>
 								</div>
 
 								<div class="flex items-center gap-1">
@@ -154,8 +152,8 @@
 	<!-- Features Grid -->
 	<div class="container mx-auto px-6 max-w-6xl pb-20">
 		<div class="text-center mb-12">
-			<h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Everything you need, on the go</h2>
-			<p class="text-muted-foreground text-lg max-w-xl mx-auto">The DotaGrid mobile experience is built for competitive Dota 2 players who can't afford to miss a beat.</p>
+			<h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">Усе необхідне, завжди з вами</h2>
+			<p class="text-muted-foreground text-lg max-w-xl mx-auto">Мобільний додаток DotaGrid створений для гравців змагального рівня Dota 2, які не можуть дозволити собі пропустити жодного моменту.</p>
 		</div>
 
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
@@ -165,8 +163,8 @@
 						<Bell class="w-6 h-6 text-primary" />
 					</div>
 					<div>
-						<h3 class="font-bold text-base mb-1">Push Notifications</h3>
-						<p class="text-sm text-muted-foreground leading-relaxed">Never miss a match start, lobby invite, or result alert — even with the app closed.</p>
+						<h3 class="font-bold text-base mb-1">Push-Сповіщення</h3>
+						<p class="text-sm text-muted-foreground leading-relaxed">Ніколи не пропускайте початок матчу, запрошення в лобі чи сповіщення про результати — навіть коли додаток закрито.</p>
 					</div>
 				</Card.Content>
 			</Card.Root>
@@ -177,8 +175,8 @@
 						<CheckCircle2 class="w-6 h-6 text-accent" />
 					</div>
 					<div>
-						<h3 class="font-bold text-base mb-1">Ready-Check</h3>
-						<p class="text-sm text-muted-foreground leading-relaxed">Confirm your presence in the tournament lobby directly from the app in one tap.</p>
+						<h3 class="font-bold text-base mb-1">Перевірка Готовності</h3>
+						<p class="text-sm text-muted-foreground leading-relaxed">Підтвердьте свою присутність у турнірному лобі прямо з додатку в один дотик.</p>
 					</div>
 				</Card.Content>
 			</Card.Root>
@@ -189,8 +187,8 @@
 						<Zap class="w-6 h-6 text-green-400" />
 					</div>
 					<div>
-						<h3 class="font-bold text-base mb-1">Live Scores</h3>
-						<p class="text-sm text-muted-foreground leading-relaxed">Follow your tournament bracket matches with real-time score updates powered by Steam API.</p>
+						<h3 class="font-bold text-base mb-1">Живі Результати</h3>
+						<p class="text-sm text-muted-foreground leading-relaxed">Слідкуйте за матчами вашої турнірної сітки з оновленнями результатів у реальному часі завдяки Steam API.</p>
 					</div>
 				</Card.Content>
 			</Card.Root>
@@ -201,8 +199,8 @@
 						<BarChart2 class="w-6 h-6 text-blue-400" />
 					</div>
 					<div>
-						<h3 class="font-bold text-base mb-1">Match Analytics</h3>
-						<p class="text-sm text-muted-foreground leading-relaxed">View post-match KDA breakdowns, GPM/XPM graphs, and team performance stats.</p>
+						<h3 class="font-bold text-base mb-1">Аналітика Матчів</h3>
+						<p class="text-sm text-muted-foreground leading-relaxed">Переглядайте післяматчеву статистику KDA, графіки GPM/XPM та результати команди.</p>
 					</div>
 				</Card.Content>
 			</Card.Root>
@@ -215,14 +213,14 @@
 				<div>
 					<div class="flex items-center gap-2 mb-3">
 						<QrCode class="w-5 h-5 text-primary" />
-						<span class="text-sm font-bold text-primary uppercase tracking-wider">Android Only · Android 8.0+</span>
+						<span class="text-sm font-bold text-primary uppercase tracking-wider">Лише Android · Android 8.0+</span>
 					</div>
-					<h3 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Ready to compete on mobile?</h3>
-					<p class="text-muted-foreground max-w-md">Download the DotaGrid APK directly — no Play Store required. iOS and Play Store versions are coming in a future release (SR-2).</p>
+					<h3 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Готові змагатися з мобільного?</h3>
+					<p class="text-muted-foreground max-w-md">Завантажте APK DotaGrid безпосередньо — Play Store не потрібен. Версії для iOS та Play Store з'являться у наступному релізі (SR-2).</p>
 				</div>
 				<div class="flex gap-4 shrink-0">
 					<Button size="lg" class="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 shadow-lg shadow-primary/25">
-						<Download class="w-5 h-5 mr-2" /> Download APK
+						<Download class="w-5 h-5 mr-2" /> Завантажити APK
 					</Button>
 				</div>
 			</Card.Content>

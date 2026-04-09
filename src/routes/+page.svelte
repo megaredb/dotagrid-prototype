@@ -6,71 +6,71 @@
 
 	const features = [
 		{
-			title: 'AI Draft & Bracket Balancing',
-			description: 'Our AI balances single and double elimination brackets based on team MMR, and provides strategic draft recommendations.',
+			title: 'ШІ Драфт та Балансування Сітки',
+			description: 'Наш ШІ балансує сітки Single та Double Elimination на основі MMR команди та надає стратегічні рекомендації щодо драфту.',
 			icon: Brain
 		},
 		{
-			title: 'Secure Automated Payouts',
-			description: 'Powered by Stripe. Prize pools are distributed securely and instantly to your internal platform balance.',
+			title: 'Безпечні Автоматичні Виплати',
+			description: 'Працює на базі Stripe. Призові фонди розподіляються безпечно та миттєво на ваш внутрішній баланс платформи.',
 			icon: Zap
 		},
 		{
-			title: 'AI Anti-Fraud & Match Verification',
-			description: 'Results are validated instantly via Steam API. Our AI anti-fraud system analyzes match data to ensure 100% fair play.',
+			title: 'ШІ Антифрод та Перевірка Матчів',
+			description: 'Результати миттєво перевіряються через Steam API. Наша ШІ антифрод-система аналізує дані матчу для забезпечення 100% чесної гри.',
 			icon: GitMerge
 		},
 		{
-			title: 'Live Spectator Predictions',
-			description: 'Spectators can place predictions on live matches using internal currency, with dynamic odds calculated in real-time.',
+			title: 'Прогнози Глядачів Наживо',
+			description: 'Глядачі можуть робити прогнози на живі матчі використовуючи внутрішню валюту з динамічними коефіцієнтами, що розраховуються в реальному часі.',
 			icon: Eye
 		}
 	];
 
 	const stats = [
-		{ label: 'Active Players', value: '15,000+', icon: Users },
-		{ label: 'Prize Money Awarded', value: '$2.5M+', icon: Trophy },
-		{ label: 'Matches Played', value: '10,000+', icon: Target }
+		{ label: 'Активних Гравців', value: '15,000+', icon: Users },
+		{ label: 'Призових Розіграно', value: '$2.5M+', icon: Trophy },
+		{ label: 'Зіграно Матчів', value: '10,000+', icon: Target }
 	];
 
 	const tournaments = [
 		{
 			id: 1,
-			title: 'Autumn Dota Cup',
-			organizer: 'DotaGrid Official',
+			title: 'Осінній Кубок Dota',
+			organizer: 'Офіційний DotaGrid',
 			orgAvatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=dg',
 			isOfficial: true,
-			status: 'Registering',
+			status: 'Реєстрація',
 			statusColor: 'default',
 			prize: '$10,000',
-			slots: '14/16 Teams',
-			date: 'Oct 15 - Oct 20',
+			slots: '14/16 Команд',
+			date: '15 Жовт - 20 Жовт',
 			image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=600&auto=format&fit=crop'
 		},
 		{
 			id: 2,
-			title: 'Weekly Rumble #45',
-			organizer: 'Community Hub',
+			title: 'Щотижнева Битва #45',
+			organizer: 'Спільнота',
 			orgAvatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=comm',
 			isOfficial: false,
-			status: 'Live',
+			status: 'Наживо',
 			statusColor: 'destructive',
 			prize: '$500',
-			slots: '8/8 Teams',
-			date: 'Oct 10 (Today)',
+			slots: '8/8 Команд',
+			date: '10 Жовт (Сьогодні)',
 			image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600&auto=format&fit=crop'
 		},
 		{
 			id: 3,
-			title: 'Spring Major Pro Qualifiers',
+			title: 'Кваліфікації Весняного Мейджору',
 			organizer: 'ESL Masters',
 			orgAvatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=esl',
 			isOfficial: false,
-			status: 'Upcoming',
+			status: 'Незабаром',
 			statusColor: 'secondary',
 			prize: '$50,000',
-			slots: '0/32 Teams',
-			date: 'Nov 01 - Nov 15',
+			slots: '0/32 Команд',
+			date: '01 Лист - 15 Лист',
 			image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=600&auto=format&fit=crop'
 		}
 	];
@@ -88,23 +88,23 @@
 		
 		<div class="container relative z-10 mx-auto px-4 md:px-6 flex flex-col items-center text-center">
 			<Badge variant="outline" class="mb-6 border-primary/50 bg-background/50 text-primary uppercase tracking-wider backdrop-blur-sm">
-				New Season is Live
+				Новий Сезон Розпочато
 			</Badge>
 			
 			<h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 max-w-4xl drop-shadow-lg text-white">
-				The Next Generation of <span class="bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">Esports Tournaments</span>
+				Нове Покоління <span class="bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">Кіберспортивних Турнірів</span>
 			</h1>
 			
 			<p class="text-xl md:text-2xl text-muted-foreground/90 mb-10 max-w-2xl text-balance font-medium leading-relaxed drop-shadow">
-				Join the most advanced Dota 2 competitive platform. Featuring AI-balanced brackets, automated match verification via Steam API, and secure instant payouts.
+				Приєднуйтесь до найсучаснішої змагальної платформи Dota 2. ШІ-збалансовані сітки, автоматична перевірка матчів через Steam API та безпечні миттєві виплати.
 			</p>
 			
 			<div class="flex flex-col sm:flex-row gap-4">
 				<Button size="lg" class="text-lg px-8 h-14 bg-primary hover:bg-primary/90 text-primary-foreground">
-					Create Team <ChevronRight class="ml-2 h-5 w-5" />
+					Створити Команду <ChevronRight class="ml-2 h-5 w-5" />
 				</Button>
 				<Button size="lg" variant="outline" class="text-lg px-8 h-14 border-primary/20 hover:bg-primary/10">
-					Explore Tournaments
+					Огляд Турнірів
 				</Button>
 			</div>
 		</div>
@@ -131,8 +131,8 @@
 	<!-- Features Section -->
 	<section class="container mx-auto px-4 md:px-6">
 		<div class="text-center mb-16">
-			<h2 class="text-3xl md:text-5xl font-bold mb-4">Platform Features</h2>
-			<p class="text-lg text-muted-foreground max-w-2xl mx-auto">Everything you need to compete at the highest level, built specifically for the Dota 2 community.</p>
+			<h2 class="text-3xl md:text-5xl font-bold mb-4">Можливості Платформи</h2>
+			<p class="text-lg text-muted-foreground max-w-2xl mx-auto">Усе необхідне для змагань на найвищому рівні, створено спеціально для спільноти Dota 2.</p>
 		</div>
 		
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -159,10 +159,10 @@
 	<section class="container mx-auto px-4 md:px-6">
 		<div class="flex items-center justify-between mb-12">
 			<div>
-				<h2 class="text-3xl md:text-5xl font-bold mb-2">Live & Upcoming</h2>
-				<p class="text-muted-foreground">Register your team for the next major event.</p>
+				<h2 class="text-3xl md:text-5xl font-bold mb-2">Наживо та Незабаром</h2>
+				<p class="text-muted-foreground">Зареєструйте свою команду на наступну велику подію.</p>
 			</div>
-			<Button variant="ghost" class="hidden md:flex">View All <ChevronRight class="ml-2 h-4 w-4" /></Button>
+			<Button variant="ghost" class="hidden md:flex">Переглянути Всі <ChevronRight class="ml-2 h-4 w-4" /></Button>
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -185,10 +185,10 @@
 						<div class="flex items-center gap-2 mt-3 pt-2 border-t border-border/30">
 							<img src={tourney.orgAvatar} alt="organizer" class="w-6 h-6 rounded-md bg-secondary/50">
 							<div class="text-xs">
-								<span class="text-muted-foreground mr-1">Organized by</span>
+								<span class="text-muted-foreground mr-1">Організатор</span>
 								<span class="font-bold text-foreground">{tourney.organizer}</span>
 								{#if tourney.isOfficial}
-									<Badge variant="outline" class="ml-1 text-[10px] px-1 py-0 h-4 border-primary text-primary">Official</Badge>
+									<Badge variant="outline" class="ml-1 text-[10px] px-1 py-0 h-4 border-primary text-primary">Офіційний</Badge>
 								{/if}
 							</div>
 						</div>
@@ -196,18 +196,18 @@
 					<Card.Content class="flex-1">
 						<div class="flex justify-between items-center py-3 border-y border-border/30 mb-4">
 							<div class="flex flex-col">
-								<span class="text-xs text-muted-foreground uppercase font-semibold">Prize Pool</span>
+								<span class="text-xs text-muted-foreground uppercase font-semibold">Призовий Фонд</span>
 								<span class="text-xl font-bold text-accent">{tourney.prize}</span>
 							</div>
 							<div class="flex flex-col text-right">
-								<span class="text-xs text-muted-foreground uppercase font-semibold">Slots</span>
+								<span class="text-xs text-muted-foreground uppercase font-semibold">Місця</span>
 								<span class="text-lg font-bold">{tourney.slots}</span>
 							</div>
 						</div>
 					</Card.Content>
 					<Card.Footer>
-						<Button class="w-full font-bold" variant={tourney.status === 'Live' ? 'secondary' : 'default'} disabled={tourney.status === 'Live'}>
-							{tourney.status === 'Live' ? 'Watch Now' : 'Register Team'}
+						<Button class="w-full font-bold" variant={tourney.status === 'Наживо' ? 'secondary' : 'default'} disabled={tourney.status === 'Наживо'}>
+							{tourney.status === 'Наживо' ? 'Дивитись Зараз' : 'Зареєструвати Команду'}
 						</Button>
 					</Card.Footer>
 				</Card.Root>
@@ -215,7 +215,7 @@
 		</div>
 		
 		<div class="mt-8 text-center md:hidden">
-			<Button variant="outline" class="w-full">View All Tournaments</Button>
+			<Button variant="outline" class="w-full">Переглянути Всі Турніри</Button>
 		</div>
 	</section>
 </div>

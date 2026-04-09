@@ -15,7 +15,7 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<title>DotaGrid | Esports Tournament Platform</title>
+	<title>DotaGrid | Платформа Кіберспортивних Турнірів</title>
 </svelte:head>
 
 <div class="dark relative flex min-h-screen flex-col bg-background text-foreground">
@@ -32,10 +32,10 @@
 
 			<!-- Desktop Links -->
 			<nav class="hidden items-center gap-6 text-sm font-medium md:flex">
-				<a href="/tournaments" class="transition-colors hover:text-primary">Tournaments</a>
-				<a href="/teams" class="transition-colors hover:text-primary">Teams</a>
-				<a href="/leaderboard" class="transition-colors hover:text-primary">Leaderboard</a>
-				<a href="/download" class="transition-colors hover:text-primary">Download</a>
+				<a href="/tournaments" class="transition-colors hover:text-primary">Турніри</a>
+				<a href="/teams" class="transition-colors hover:text-primary">Команди</a>
+				<a href="/leaderboard" class="transition-colors hover:text-primary">Рейтинг</a>
+				<a href="/download" class="transition-colors hover:text-primary">Завантажити</a>
 			</nav>
 
 			<!-- Right Side Actions -->
@@ -61,8 +61,8 @@
 								<Button {...props} variant="ghost" class="relative h-9 w-9 rounded-full">
 									<Avatar.Root class="h-9 w-9 border border-border/50">
 										<Avatar.Image
-											src="https://api.dicebear.com/7.x/avataaars/svg?seed=me	gared"
-											alt="User Avatar"
+											src="https://api.dicebear.com/7.x/avataaars/svg?seed=megared"
+											alt="Аватар Користувача"
 										/>
 										<Avatar.Fallback>MR</Avatar.Fallback>
 									</Avatar.Root>
@@ -80,34 +80,34 @@
 							<DropdownMenu.Group>
 								<DropdownMenu.Item onSelect={() => goto('/dashboard')}>
 									<User class="mr-2 h-4 w-4" />
-									<span>Profile & Dashboard</span>
+									<span>Профіль та Панель</span>
 								</DropdownMenu.Item>
 								<DropdownMenu.Item onSelect={() => goto('/dashboard?tab=team')}>
 									<Sword class="mr-2 h-4 w-4" />
-									<span>My Team</span>
+									<span>Моя Команда</span>
 								</DropdownMenu.Item>
 								<DropdownMenu.Item onSelect={() => goto('/dashboard')}>
 									<Settings class="mr-2 h-4 w-4" />
-									<span>Settings</span>
+									<span>Налаштування</span>
 								</DropdownMenu.Item>
 							</DropdownMenu.Group>
 							<DropdownMenu.Separator />
 							<DropdownMenu.Item onclick={() => (auth.isLoggedIn = false)}>
 								<LogOut class="mr-2 h-4 w-4" />
-								<span>Log out</span>
+								<span>Вийти</span>
 							</DropdownMenu.Item>
 						</DropdownMenu.Content>
 					</DropdownMenu.Root>
 				{:else}
 					<!-- Logged Out State -->
 					<div class="hidden gap-2 sm:inline-flex">
-						<Button variant="ghost" href="/login">Log In</Button>
-						<Button href="/signup">Sign Up</Button>
+						<Button variant="ghost" href="/login">Увійти</Button>
+						<Button href="/signup">Реєстрація</Button>
 					</div>
 
 					<!-- Mobile Auth -->
 					<div class="sm:hidden">
-						<Button variant="outline" size="sm" href="/login">Sign In</Button>
+						<Button variant="outline" size="sm" href="/login">Увійти</Button>
 					</div>
 				{/if}
 
@@ -134,44 +134,43 @@
 						<span class="text-xl font-bold tracking-tight">DotaGrid</span>
 					</a>
 					<p class="max-w-xs text-sm text-muted-foreground">
-						The ultimate esports tournament platform for Dota 2. AI matchmaking, automated brackets,
-						and instant crypto payouts.
+						Найкраща платформа кіберспортивних турнірів для Dota 2. ШІ-матчмейкінг, автоматичні сітки та миттєві крипто-виплати.
 					</p>
 				</div>
 				<div>
-					<h3 class="mb-4 font-semibold">Platform</h3>
+					<h3 class="mb-4 font-semibold">Платформа</h3>
 					<ul class="space-y-2 text-sm text-muted-foreground">
 						<li>
-							<a href="/tournaments" class="transition-colors hover:text-primary">Tournaments</a>
+							<a href="/tournaments" class="transition-colors hover:text-primary">Турніри</a>
 						</li>
 						<li>
-							<a href="/leaderboard" class="transition-colors hover:text-primary">Leaderboard</a>
+							<a href="/leaderboard" class="transition-colors hover:text-primary">Рейтинг</a>
 						</li>
 						<li>
-							<a href="/teams" class="transition-colors hover:text-primary">Teams</a>
+							<a href="/teams" class="transition-colors hover:text-primary">Команди</a>
 						</li>
 						<li>
-							<a href="/download" class="transition-colors hover:text-primary">Download App</a>
+							<a href="/download" class="transition-colors hover:text-primary">Завантажити Додаток</a>
 						</li>
 					</ul>
 				</div>
 				<div>
-					<h3 class="mb-4 font-semibold">Legal</h3>
+					<h3 class="mb-4 font-semibold">Правова інформація</h3>
 					<ul class="space-y-2 text-sm text-muted-foreground">
 						<li>
-							<a href="/terms" class="transition-colors hover:text-primary">Terms of Service</a>
+							<a href="/terms" class="transition-colors hover:text-primary">Умови Використання</a>
 						</li>
 						<li>
-							<a href="/privacy" class="transition-colors hover:text-primary">Privacy Policy</a>
+							<a href="/privacy" class="transition-colors hover:text-primary">Політика Конфіденційності</a>
 						</li>
 						<li>
-							<a href="/rules" class="transition-colors hover:text-primary">Tournament Rules</a>
+							<a href="/rules" class="transition-colors hover:text-primary">Правила Турнірів</a>
 						</li>
 					</ul>
 				</div>
 			</div>
 			<div class="mt-8 border-t border-border/40 pt-8 text-center text-sm text-muted-foreground">
-				&copy; {new Date().getFullYear()} DotaGrid. All rights reserved.
+				&copy; {new Date().getFullYear()} DotaGrid. Всі права захищено.
 			</div>
 		</div>
 	</footer>
