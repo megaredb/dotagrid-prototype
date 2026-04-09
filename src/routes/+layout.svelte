@@ -5,9 +5,10 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
 	import * as Avatar from '$lib/components/ui/avatar';
-	import { Bell, Sword, User, Settings, LogOut, Wallet, Menu } from '@lucide/svelte';
+	import { Bell, Sword, User, Settings, LogOut, Wallet, Menu, Sun, Moon } from '@lucide/svelte';
 	import { auth } from '$lib/stores/auth.svelte';
 	import { goto } from '$app/navigation';
+	import { ModeWatcher, toggleMode } from 'mode-watcher';
 
 	let { children } = $props();
 </script>
@@ -18,7 +19,9 @@
 	<title>DotaGrid | Платформа Кіберспортивних Турнірів</title>
 </svelte:head>
 
-<div class="dark relative flex min-h-screen flex-col bg-background text-foreground">
+<ModeWatcher defaultMode="system" />
+
+<div class="relative flex min-h-screen flex-col bg-background text-foreground">
 	<!-- Navbar -->
 	<header
 		class="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60"
@@ -110,6 +113,13 @@
 						<Button variant="outline" size="sm" href="/login">Увійти</Button>
 					</div>
 				{/if}
+
+				<!-- Theme Toggle -->
+				<Button variant="ghost" size="icon" onclick={toggleMode} class="relative rounded-full shrink-0">
+					<Sun class="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+					<Moon class="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+					<span class="sr-only">Змінити тему</span>
+				</Button>
 
 				<!-- Mobile Menu Toggle (Mock) -->
 				<Button variant="ghost" size="icon" class="md:hidden">
