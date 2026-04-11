@@ -72,7 +72,10 @@
 								</Button>
 							{/snippet}
 						</DropdownMenu.Trigger>
-						<DropdownMenu.Content align="end" class="w-56 bg-popover z-50 shadow-xl border border-border/50">
+						<DropdownMenu.Content
+							align="end"
+							class="z-50 w-56 border border-border/50 bg-popover shadow-xl"
+						>
 							<DropdownMenu.Label class="font-normal">
 								<div class="flex flex-col space-y-1">
 									<p class="text-sm leading-none font-medium">MegaRed</p>
@@ -84,6 +87,10 @@
 								<DropdownMenu.Item onSelect={() => goto('/dashboard')}>
 									<User class="mr-2 h-4 w-4" />
 									<span>Профіль та Панель</span>
+								</DropdownMenu.Item>
+								<DropdownMenu.Item onSelect={() => goto('/bets')}>
+									<Wallet class="mr-2 h-4 w-4" />
+									<span>Мої Ставки</span>
 								</DropdownMenu.Item>
 								<DropdownMenu.Item onSelect={() => goto('/dashboard?tab=team')}>
 									<Sword class="mr-2 h-4 w-4" />
@@ -115,9 +122,16 @@
 				{/if}
 
 				<!-- Theme Toggle -->
-				<Button variant="ghost" size="icon" onclick={toggleMode} class="relative rounded-full shrink-0">
-					<Sun class="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-					<Moon class="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+				<Button
+					variant="ghost"
+					size="icon"
+					onclick={toggleMode}
+					class="relative shrink-0 rounded-full"
+				>
+					<Sun class="h-5 w-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+					<Moon
+						class="absolute h-5 w-5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
+					/>
 					<span class="sr-only">Змінити тему</span>
 				</Button>
 
@@ -144,7 +158,8 @@
 						<span class="text-xl font-bold tracking-tight">DotaGrid</span>
 					</a>
 					<p class="max-w-xs text-sm text-muted-foreground">
-						Найкраща платформа кіберспортивних турнірів для Dota 2. ШІ-матчмейкінг, автоматичні сітки та миттєві крипто-виплати.
+						Найкраща платформа кіберспортивних турнірів для Dota 2. ШІ-матчмейкінг, автоматичні
+						сітки та миттєві крипто-виплати.
 					</p>
 				</div>
 				<div>
@@ -160,7 +175,9 @@
 							<a href="/teams" class="transition-colors hover:text-primary">Команди</a>
 						</li>
 						<li>
-							<a href="/download" class="transition-colors hover:text-primary">Завантажити Додаток</a>
+							<a href="/download" class="transition-colors hover:text-primary"
+								>Завантажити Додаток</a
+							>
 						</li>
 					</ul>
 				</div>
@@ -171,7 +188,9 @@
 							<a href="/terms" class="transition-colors hover:text-primary">Умови Використання</a>
 						</li>
 						<li>
-							<a href="/privacy" class="transition-colors hover:text-primary">Політика Конфіденційності</a>
+							<a href="/privacy" class="transition-colors hover:text-primary"
+								>Політика Конфіденційності</a
+							>
 						</li>
 						<li>
 							<a href="/rules" class="transition-colors hover:text-primary">Правила Турнірів</a>

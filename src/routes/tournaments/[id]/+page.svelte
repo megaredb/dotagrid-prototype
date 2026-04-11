@@ -3,9 +3,11 @@
 	import * as Card from '$lib/components/ui/card';
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
-	import * as Tooltip from '$lib/components/ui/tooltip';
 	import * as Avatar from '$lib/components/ui/avatar';
-	import { Trophy, Users, GitMerge, Radio, Info, Swords, MessageCircle, Globe, MessageSquare } from '@lucide/svelte';
+	import * as Dialog from '$lib/components/ui/dialog';
+	import * as Tooltip from '$lib/components/ui/tooltip';
+	import { Trophy, Users, GitMerge, Radio, Info, Swords, MessageCircle, Globe, MessageSquare, CheckCircle2 } from '@lucide/svelte';
+	import BetCard from '$lib/components/BetCard.svelte';
 
 	// Mock Data
 	const tournament = {
@@ -51,6 +53,26 @@
 			]
 		}
 	];
+
+	// Registration State
+	let showRegistrationModal = $state(false);
+	let registrationStatus = $state<'idle' | 'success'>('idle');
+	let mockBalance = 50.00;
+	let fee = 20.00;
+
+	const myTeams = [
+		{ id: 'team_1', name: 'The Internationals' },
+		{ id: 'team_2', name: 'Weekend Warriors' }
+	];
+	let selectedRegistrationTeamId = $state(myTeams[0].id);
+	
+	function handleRegister() {
+		registrationStatus = 'success';
+		setTimeout(() => {
+			showRegistrationModal = false;
+			registrationStatus = 'idle'; // reset for demo purposes
+		}, 3000);
+	}
 </script>
 
 <div class="w-full relative overflow-hidden bg-background">
@@ -61,12 +83,14 @@
 		
 		<div class="container mx-auto p-6 max-w-7xl relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
 			<div>
-				<div class="flex items-center gap-3 mb-2">
-					<Badge variant="destructive" class="animate-pulse flex items-center space-x-1">
-						<Radio class="w-3 h-3 mr-1" /> НАЖИВО
-					</Badge>
-					<Badge variant="outline" class="bg-card/50 backdrop-blur border-primary/50 text-primary">{tournament.format}</Badge>
-				</div>
+						<div class="flex flex-col sm:flex-row gap-4 mb-4">
+							<Button size="lg" class="bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-lg shadow-primary/20" onclick={() => showRegistrationModal = true}>
+								Register Now — ${fee}
+							</Button>
+							<Button size="lg" variant="outline" class="font-semibold bg-background/50 backdrop-blur-sm border-border/50">
+								<Users class="w-4 h-4 mr-2" /> Find Team
+							</Button>
+						</div>
 				<h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2">{tournament.name}</h1>
 				<p class="text-lg text-muted-foreground font-medium">Організатор <span class="text-primary">{tournament.organizer}</span></p>
 			</div>
@@ -212,16 +236,15 @@
 										<Badge variant="outline" class="text-accent border-accent/50 bg-accent/10 px-3 py-1">{live.oddsB}</Badge>
 									</div>
 								</div>
-								
-								<div class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-border/30">
-									<Button variant="secondary" size="lg" class="w-full justify-between hover:bg-primary/20 hover:text-primary transition-all border border-transparent hover:border-primary/30">
-										<span class="font-semibold text-sm">Ставка {live.teamA}</span>
-										<span class="text-accent group-hover:text-accent font-bold">{live.oddsA}</span>
-									</Button>
-									<Button variant="secondary" size="lg" class="w-full justify-between hover:bg-primary/20 hover:text-primary transition-all border border-transparent hover:border-primary/30">
-										<span class="font-semibold text-sm">Ставка {live.teamB}</span>
-										<span class="text-accent group-hover:text-accent font-bold">{live.oddsB}</span>
-									</Button>
+
+								<div class="max-w-md mx-auto mt-4">
+									<BetCard 
+										teamA={live.teamA} 
+										teamB={live.teamB} 
+										oddsA={live.oddsA} 
+										oddsB={live.oddsB} 
+										status="open" 
+									/>
 								</div>
 							</Card.Content>
 						</Card.Root>
@@ -262,3 +285,66 @@
 		</div>
 	</div>
 </div>
+
+<!-- Registration Dialog -->
+<Dialog.Root bind:open={showRegistrationModal}>
+	<Dialog.Content class="sm:max-w-md bg-card border-border/50 z-50">
+		{#if registrationStatus === 'success'}
+			<div class="flex flex-col items-center justify-center py-10 space-y-4">
+				<div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center">
+					<CheckCircle2 class="w-8 h-8 text-green-400" />
+				</div>
+				<Dialog.Title class="text-2xl font-bold text-center">Registration Confirmed!</Dialog.Title>
+				<Dialog.Description class="text-center">
+					Your team is registered for the Autumn Dota Cup. We'll send a notification when the bracket is finalized.
+				</Dialog.Description>
+			</div>
+		{:else}
+			<Dialog.Header>
+				<Dialog.Title class="text-xl font-bold">Register for Tournament</Dialog.Title>
+				<Dialog.Description>
+					Confirm your team's entry into {tournament.name}. A ${fee} registration fee will be deducted from your internal balance.
+				</Dialog.Description>
+			</Dialog.Header>
+
+			<div class="space-y-6 py-4">
+				<div class="bg-secondary/30 p-4 rounded-lg border border-border/40 space-y-3">
+					<h4 class="font-semibold text-sm text-muted-foreground uppercase tracking-widest">Requirements Check</h4>
+					<div class="flex items-center justify-between">
+						<div class="flex items-center gap-2">
+							<CheckCircle2 class="w-5 h-5 text-green-400" />
+							<span class="font-medium text-sm">Команда</span>
+						</div>
+						<select 
+							class="bg-background border border-border/50 text-sm rounded-md px-3 py-1 text-primary outline-none focus:border-primary/50"
+							bind:value={selectedRegistrationTeamId}
+						>
+							{#each myTeams as team (team.id)}
+								<option value={team.id}>{team.name}</option>
+							{/each}
+						</select>
+					</div>
+					<div class="flex items-center justify-between">
+						<div class="flex items-center gap-2">
+							<CheckCircle2 class="w-5 h-5 text-green-400" />
+							<span class="font-medium text-sm">Sufficient Funds</span>
+						</div>
+						<span class="text-sm text-green-400 font-mono">${mockBalance.toFixed(2)} available</span>
+					</div>
+				</div>
+
+				<div class="space-y-4">
+					<div class="flex items-center justify-between font-bold text-lg">
+						<span>Total Entry Fee</span>
+						<span class="text-primary">${fee.toFixed(2)}</span>
+					</div>
+				</div>
+			</div>
+
+			<Dialog.Footer class="sm:justify-between">
+				<Button variant="ghost" onclick={() => showRegistrationModal = false}>Cancel</Button>
+				<Button type="button" class="bg-primary hover:bg-primary/90 font-bold text-primary-foreground" onclick={handleRegister}>Confirm Registration</Button>
+			</Dialog.Footer>
+		{/if}
+	</Dialog.Content>
+</Dialog.Root>

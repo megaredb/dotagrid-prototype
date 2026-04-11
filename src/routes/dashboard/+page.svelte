@@ -193,10 +193,14 @@
 					<div class="flex gap-3">
 						<Button class="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold flex-1">
 							<CreditCard class="w-4 h-4 mr-2" />
-							Поповнити через Stripe
+							Поповнити
 						</Button>
 						<Button variant="outline" class="font-semibold flex-1">
 							Вивести
+						</Button>
+						<Button variant="outline" class="font-semibold flex-1 bg-background/50 backdrop-blur" href="/bets">
+							<History class="w-4 h-4 mr-2" />
+							Мої Ставки
 						</Button>
 					</div>
 				</Card.Content>
@@ -240,7 +244,7 @@
 							<Card.Title class="text-xl">Мої Команди</Card.Title>
 							<Card.Description>Керуйте складами у кількох командах.</Card.Description>
 						</div>
-						<Button variant="outline" size="sm">Створити Нову Команду</Button>
+						<Button variant="outline" size="sm" href="/teams/create">Створити Нову Команду</Button>
 					</div>
 					<!-- Team Selector -->
 					<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
